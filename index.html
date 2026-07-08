@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mafia Dragon Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* พื้นหลังรูปมังกรโทนมาเฟีย */
+        .dragon-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1596733430284-f7437764b1a9?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            opacity: 0.5;
+            filter: grayscale(70%) sepia(60%) hue-rotate(330deg) contrast(1.5);
+            z-index: -2;
+        }
+
+        /* แอนิเมชันหมอกขยับ */
+        .fog {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: transparent url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog1.png') repeat-x;
+            background-size: cover;
+            opacity: 0.6;
+            z-index: -1;
+            animation: moveFog 35s linear infinite;
+        }
+
+        @keyframes moveFog {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* กล่องเนื้อหาหลัก */
+        .container {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 40px;
+            border-radius: 8px;
+            border: 2px solid #7a0000;
+            box-shadow: 0 0 40px rgba(180, 0, 0, 0.4);
+            text-align: center;
+            width: 400px;
+            backdrop-filter: blur(5px);
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .success-animate {
+            animation: popIn 0.8s ease-out forwards !important;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #e60000;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        h1 {
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #e60000;
+        }
+
+        .success-text {
+            color: #eaeaea;
+            font-size: 20px;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #e60000;
+            box-shadow: 0 0 12px rgba(230, 0, 0, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #660000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 20px #ff1a1a;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #ff3333;
+            margin-top: 15px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dragon-bg"></div>
+    <div class="fog"></div>
+
+    <div class="container" id="login-container">
+        <h2>Enter The Underworld</h2>
+        <form id="login-form">
+            <div class="input-group">
+                <input type="text" id="username" required placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" required placeholder="Password">
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <p id="error-msg" class="error"></p>
+        </form>
+    </div>
+
+    <div class="container hidden" id="success-container">
+        <h1>สวัสดี</h1>
+        <p class="success-text">นาย ณฐพล สีแก้ว</p>
+        <p class="success-text">6/6 12</p>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            // ตรวจสอบข้อมูลการเข้าสู่ระบบ
+            if (user === 'admin' && pass === '123456') {
+                const loginBox = document.getElementById('login-container');
+                loginBox.classList.add('hidden');
+
+                const successBox = document.getElementById('success-container');
+                successBox.classList.remove('hidden');
+                successBox.classList.add('success-animate');
+            } else {
+                errorMsg.textContent = 'Access Denied: Username หรือ Password ไม่ถูกต้อง!';
+            }
+        });
+    </script>
+
+</body>
+</html>
